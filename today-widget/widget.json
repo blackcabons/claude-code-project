@@ -1,0 +1,26 @@
+{
+ "skill": "ac03dee0.9dfd25cc",
+ "harness": "1.1",
+ "name": "오늘 할 일",
+ "prompt": "아이폰 홈 화면 '오늘 할 일' 위젯. 체크 가능. 할 일: 카드뉴스 / 유튜브 영상 올리기 / 쇼핑릴스. 목록은 대화로 바꿈. 한국어.",
+ "look": {
+  "level": 3,
+  "style": "Pinned sticky note",
+  "idea": "오늘 남은 할 일과 다음 할 일",
+  "hero": "남은 개수를 담은 노란 메모지",
+  "archetype": "color-coded list",
+  "palette": "deep blue ground, white ink, yellow note, red pin",
+  "type": "rounded, count bold, rows 15 semibold"
+ },
+ "hosts": [],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 1440
+  }
+ ]
+}

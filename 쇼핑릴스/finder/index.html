@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>쇼핑 릴스 소스 찾기</title>
+<meta name="claude:search" content="판매 링크와 상품명을 넣으면 중국어 검색어, 도우인·샤오홍슈 검색 바로가기, 장면별 찾을 영상, 집 PC 크롬에서 같은 상품 영상을 찾게 하는 시작문, 릴스 대본과 캡션을 한 번에 만들어 주는 도구입니다. 결과마다 복사 버튼이 있고 최근 기록이 남습니다. 쇼핑 쇼츠 대본 생성기, 소싱 검색어 도우미와 비슷합니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#14161a,#eef0f3);--mute:light-dark(#5b616b,#9aa1ab);--line:light-dark(#e3e6ea,#262b33);--card:light-dark(#f6f7f9,#161a21);--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Pretendard,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--red);color:#fff;padding:28px 16px 22px}
+.w{max-width:1100px;margin:0 auto;padding:0 16px}
+header .w{padding:0}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.08;margin:0 0 8px;font-weight:800}
+header p{margin:0;max-width:62ch;opacity:.95}
+.line{height:10px;background:linear-gradient(90deg,var(--red) 0 25%,var(--blue) 25% 50%,var(--amber) 50% 75%,var(--green) 75%)}
+form{display:grid;gap:12px;margin:22px 0;padding:18px;border:2px solid var(--ink);border-radius:16px}
+label{font-weight:700;font-size:15px}
+input,textarea{width:100%;font:16px/1.5 inherit;font-family:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:700 16px Pretendard,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:0;cursor:pointer;background:var(--ink);color:var(--bg)}
+button.go{background:var(--blue);color:#fff;font-size:17px;padding:0 26px}
+button.s{background:var(--card);color:var(--ink);border:1px solid var(--line);min-height:36px;padding:0 12px;font-size:14px}
+#st{color:var(--mute);font-size:15px}
+section{margin:28px 0}
+h2{font-size:24px;line-height:1.2;margin:0 0 12px;display:flex;gap:10px;align-items:center}
+h2 i{width:14px;height:14px;border-radius:50%;flex:none}
+.kw{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.k{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card);display:grid;gap:8px}
+.k b{font-size:24px;line-height:1.2;font-weight:800}
+.k small{color:var(--mute)}
+.k .row a{flex:1 1 auto}
+a.lk{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 12px;border-radius:9px;text-decoration:none;font-weight:700;font-size:14px;color:#fff}
+.dy{background:#111}.xhs{background:var(--red)}
+.sc{display:grid;gap:10px;counter-reset:n}
+.sc div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.sc div::before{counter-increment:n;content:counter(n);width:36px;height:36px;border-radius:50%;background:var(--amber);color:#111;font-weight:800;display:grid;place-items:center}
+.sc p{margin:0}.sc em{font-style:normal;color:var(--mute);font-size:14px}
+pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0;font:15px/1.6 Pretendard,sans-serif}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.note{font-size:13px;color:var(--mute)}
+#hist{display:flex;flex-wrap:wrap;gap:8px}
+#out[hidden]{display:none}
+.err{color:var(--red);font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>쇼핑 릴스 소스 찾기</h1><p>판매 링크와 상품명을 넣으면 도우인·샤오홍슈에서 찾을 중국어 검색어, 장면별로 찾을 영상, 릴스 대본과 캡션을 한 번에 만들어요.</p></div></header>
+<div class="line"></div>
+<main class="w">
+<form id="f">
+ <label for="url">판매 링크 (네이버 스마트스토어·쿠팡 등)</label>
+ <input id="url" type="url" placeholder="https://smartstore.naver.com/..." autocomplete="off">
+ <label for="name">상품명과 특징 (상품 페이지 제목을 그대로 붙여 넣으세요)</label>
+ <textarea id="name" placeholder="예: 형상기억 암막커튼 거실 안방 방한 맞춤 핀형 / 21,900원 / 리뷰 7.9만"></textarea>
+ <div class="row"><button class="go" type="submit" id="go">검색어·대본 만들기</button><span id="st"></span></div>
+ <div id="hist" aria-label="최근 기록"></div>
+</form>
+<div id="out">
+ <p class="note" id="sampleNote">아래는 암막커튼으로 만든 예시예요. 위에 새 상품을 넣고 버튼을 누르면 바뀌어요.</p>
+ <section><h2><i style="background:var(--red)"></i>중국어 검색어</h2><div class="kw" id="kw"></div>
+ <p class="note">도우인·샤오홍슈는 로그인해야 결과가 잘 보여요. 좋아요가 많은 영상부터 보세요.</p></section>
+ <section><h2><i style="background:var(--ink)"></i>같은 상품 영상 자동으로 찾기 (집 PC)</h2>
+ <p style="margin:0 0 10px">집 PC의 Claude 데스크톱 앱에서 새 대화를 열고, 아래 시작문을 붙여 넣으세요. 크롬에서 1688로 같은 상품을 찾은 뒤, 도우인·샤오홍슈 영상 속 상품이 똑같은지 눈으로 비교해서 표로 정리해 줘요. 크롬에 도우인·샤오홍슈 로그인을 먼저 해 두세요.</p>
+ <pre id="pc"></pre><div class="row" style="margin-top:8px"><button class="s" data-c="pc">시작문 복사</button></div></section>
+ <section><h2><i style="background:var(--amber)"></i>장면별로 찾을 영상</h2><div class="sc" id="sc"></div></section>
+ <section class="two">
+  <div><h2><i style="background:var(--blue)"></i>릴스 대본</h2><pre id="script"></pre><div class="row" style="margin-top:8px"><button class="s" data-c="script">대본 복사</button><button class="s" id="plan">편집용 plan.json 복사</button></div></div>
+  <div><h2><i style="background:var(--green)"></i>제목·캡션</h2><pre id="cap"></pre><div class="row" style="margin-top:8px"><button class="s" data-c="cap">캡션 복사</button></div></div>
+ </section>
+ <p class="note">AI가 만든 초안이에요. 가격·효과 같은 사실은 상품 페이지와 꼭 맞춰 보세요. 쇼핑커넥트·파트너스 수수료 고지 문구는 지우지 마세요.</p>
+</div>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dy=k=>'https://www.douyin.com/search/'+encodeURIComponent(k)+'?type=video';
+const xh=k=>'https://www.xiaohongshu.com/search_result?keyword='+encodeURIComponent(k);
+const SAMPLE={name:"형상기억 암막커튼",keywords:[{zh:"遮光窗帘",ko:"암막커튼"},{zh:"记忆定型窗帘",ko:"형상기억 커튼"},{zh:"保暖窗帘 卧室",ko:"보온 커튼 침실"},{zh:"窗帘 改造 前后对比",ko:"커튼 교체 전후 비교"},{zh:"全遮光窗帘 实测",ko:"완전 암막 실측"},{zh:"防风保暖窗帘",ko:"방풍 보온 커튼"}],
+scenes:[{desc:"커튼을 촥 치자 방이 확 어두워지는 장面",zh:"拉窗帘 瞬间变黑"},{desc:"얇은 커튼이 바람에 흔들리는 창가",zh:"窗户漏风 窗帘"},{desc:"아침 햇빛이 침대로 쏟아지는 장면",zh:"早上阳光刺眼 卧室"},{desc:"원단 두께 클로즈업, 빛이 안 새는 모습",zh:"遮光布 厚度 测试"},{desc:"물결 주름이 반듯하게 잡힌 커튼",zh:"蛇形帘 波浪 褶皱"},{desc:"따뜻한 조명의 거실 전체",zh:"客厅 窗帘 氛围感"}],
+top:["리뷰 7.9만 개","겨울 커튼 끝판왕"],
+script:[{line:"리뷰 칠만 구천 개, 이 커튼 왜 이렇게 많이 샀을까요?",sub:"이 커튼\n왜 이렇게 많이 샀을까?"},{line:"겨울만 되면 창가에서 찬 바람이 솔솔 들어오고,",sub:"겨울마다 창가에서\n찬 바람 솔솔"},{line:"아침엔 햇빛 때문에 일찍 눈이 떠지죠.",sub:"아침 햇빛에\n강제 기상"},{line:"두꺼운 암막 원단이 빛을 막아 주고, 창가 냉기도 덜 느껴지게 해 줘요.",sub:"두꺼운 암막 원단으로\n빛도 냉기도 차단"},{line:"형상기억 주름이라 달아만 두면 주름이 반듯하게 잡혀요.",sub:"형상기억 주름\n달기만 하면 반듯"},{line:"창 크기 맞춤 제작인데 이만 원대부터예요.",sub:"맞춤 제작인데\n2만 원대부터"},{line:"우리 집 창에 맞춰 보려면 아래 상품 링크를 눌러 보세요.",sub:"우리 집 창 크기로\n아래 링크 확인"}],
+titles:["리뷰 7.9만 개 달린 겨울 커튼의 정체","겨울마다 창가가 추운 집이 커튼 바꾼 이유","아침 햇빛 때문에 깨는 사람 필수템"],
+caption:"겨울만 되면 창가 쪽이 서늘하고, 아침엔 햇빛 때문에 일찍 깨신다면\n두꺼운 암막 원단 + 형상기억 주름 커튼이에요. 창 크기 맞춤 제작도 돼요.",
+hashtags:["#암막커튼","#방한커튼","#겨울필수템","#자취템","#살림템"]};
+SAMPLE.scenes[0].desc="커튼을 촥 치자 방이 확 어두워지는 장면";
+let cur=SAMPLE,curUrl="";
+const DISC="이 영상은 쇼핑커넥트(또는 쿠팡 파트너스) 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.";
+function render(d,url){cur=d;curUrl=url||"";
+ $('kw').innerHTML=(d.keywords||[]).map(k=>`<div class="k"><b lang="zh">${esc(k.zh)}</b><small>${esc(k.ko)}</small><div class="row"><a class="lk dy" href="${dy(k.zh)}" target="_blank" rel="noopener">도우인</a><a class="lk xhs" href="${xh(k.zh)}" target="_blank" rel="noopener">샤오홍슈</a><button class="s" data-t="${esc(k.zh)}">복사</button></div></div>`).join('');
+ $('sc').innerHTML=(d.scenes||[]).map(s=>`<div><p>${esc(s.desc)}<br><em lang="zh">${esc(s.zh)}</em> · <a href="${dy(s.zh)}" target="_blank" rel="noopener">도우인</a> · <a href="${xh(s.zh)}" target="_blank" rel="noopener">샤오홍슈</a></p></div>`).join('');
+ $('script').textContent=`[상단 고정] ${(d.top||[]).join(' / ')}\n\n`+(d.script||[]).map((s,i)=>`${i+1}. ${s.line}\n   자막: ${String(s.sub).replace(/\n/g,' / ')}`).join('\n');
+ $('cap').textContent=`[제목 후보]\n${(d.titles||[]).map((t,i)=>`${i+1}. ${t}`).join('\n')}\n\n${d.caption||''}\n\n${DISC}\n\n${(d.hashtags||[]).slice(0,5).join(' ')}`;
+ $('pc').textContent=pcPrompt(d,url);
+ $('out').hidden=false;}
+function pcPrompt(d,url){const kw=(d.keywords||[]).map(k=>k.zh).join(', ');return `크롬(Claude in Chrome)으로 아래 상품과 '똑같은 상품'이 나오는 도우인·샤오홍슈 영상을 찾아 줘. 묻지 말고 끝까지 진행하고, 결과는 한국어 표로.
+
+[상품]
+판매 링크: ${url||'(링크 없음: 아래 상품명으로 진행)'}
+상품명: ${d.name||''}
+참고 중국어 검색어: ${kw}
+
+[순서]
+1. chrome-browser 스킬을 먼저 읽고, 새 탭에서 판매 링크를 연다. 상품 제목·가격·옵션과 대표 사진을 보고, 같은 상품인지 가를 특징 5개(모양, 색, 재질, 부품·구성, 포장·로고 위치 등)를 적는다.
+2. 1688.com(또는 타오바오)에서 참고 검색어로 검색하고 상품 사진을 대표 사진과 눈으로 비교해 가장 똑같은 판매글 1~3개를 고른다. 그 판매글의 중국어 상품명에서 핵심어(款式·型号·材质 등)를 뽑는다.
+3. 도우인(douyin.com)에서 그 핵심어로 영상 검색(최근·많이 본 순). 상위 20개쯤을 하나씩 열어, 영상 속 상품이 1번 특징과 맞는지 비교한다. 4개 이상 맞으면 '상', 2~3개 '중', 그 이하는 버린다.
+4. 샤오홍슈(xiaohongshu.com)에서도 같은 방법으로 찾는다.
+5. 결과 표: 번호 | 플랫폼 | 영상 링크(개별 주소) | 계정 | 좋아요 | 길이 | 어떤 장면인지(사용 전후·시연·클로즈업 등) | 일치도(상/중) | 일치 근거. 일치도 '상' 먼저, 그다음 좋아요 순. 목표 10개, 못 채우면 찾은 만큼만.
+6. 마지막에 실제로 잘 맞았던 중국어 검색어를 한 줄로 적는다.
+
+[지킬 것]
+- 읽기만 한다. 로그인·QR 스캔·좋아요·팔로우·댓글·공유·다운로드는 하지 않는다. 로그인 팝업은 닫기만.
+- CAPTCHA가 나오면 풀지 말고 그 플랫폼은 멈추고 '확인 불가(CAPTCHA)'로 적는다.
+- 보지 않은 영상을 본 것처럼 쓰지 않는다. 좋아요 수는 화면에 보인 숫자만.
+- 다 본 탭은 닫는다.`}
+async function copy(t,btn){try{await navigator.clipboard.writeText(t);const o=btn.textContent;btn.textContent='복사됨';setTimeout(()=>btn.textContent=o,1200)}catch(e){btn.textContent='복사 안 됨'}}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.t)copy(b.dataset.t,b);
+ else if(b.dataset.c)copy($(b.dataset.c).textContent,b);
+ else if(b.id==='plan'){const p={name:new Date().toISOString().slice(5,10).replace('-','')+'_'+String(cur.name||'상품').replace(/\s+/g,''),title:cur.top,tag:"광고 · 쇼핑커넥트",product:cur.name,link:curUrl,scenes:(cur.script||[]).map((s,i)=>({line:s.line,sub:s.sub,desc:(cur.scenes||[])[i]?.desc||'',clip:null}))};copy(JSON.stringify(p,null,1),b)}
+ else if(b.dataset.h!==undefined){const h=load()[+b.dataset.h];if(h){$('url').value=h.url;$('name').value=h.input;$('sampleNote').hidden=true;render(h.d,h.url)}}});
+const load=()=>{try{return JSON.parse(localStorage.getItem('rf_hist')||'[]')}catch(e){return[]}};
+function hist(){const h=load();$('hist').innerHTML=h.map((x,i)=>`<button class="s" type="button" data-h="${i}">${esc(x.d.name||x.input.slice(0,14))}</button>`).join('')}
+hist();render(SAMPLE,"https://smartstore.naver.com/main/products/382503180");
+let sample=null;
+(async()=>{try{sample=await window.claude?.use?.("sample")}catch(e){}if(!sample){$('st').textContent='이 화면에서는 AI 생성을 쓸 수 없어요. 예시만 볼 수 있어요.';$('go').disabled=true}})();
+$('f').addEventListener('submit',async e=>{e.preventDefault();const url=$('url').value.trim(),input=$('name').value.trim();
+ if(!input){$('st').innerHTML='<span class="err">상품명과 특징을 넣어 주세요.</span>';$('name').focus();return}
+ if(!sample){$('st').textContent='AI 생성을 쓸 수 없어요.';return}
+ $('go').disabled=true;$('st').textContent='만드는 중… (20~40초)';
+ const prompt=`너는 한국 쇼핑 릴스(네이버 클립·틱톡) 제작 도우미다. 아래 상품으로 JSON 하나만 답하라.
+상품 정보(사용자가 붙여 넣은 상품 페이지 제목·특징): ${input}
+판매 링크: ${url||'(없음)'}
+규칙:
+- name: 짧은 한국어 상품명(12자 이내).
+- keywords: 도우인·샤오홍슈에서 이 상품의 사용 장면·전후 비교·실측 영상을 찾을 간체 중국어 검색어 6개. 각 {zh, ko(한국어 뜻)}. 브랜드명 대신 중국에서 실제 쓰는 일반 상품명. 2~6글자 핵심어 위주, 일부는 '测评','实测','前后对比','好物' 같은 말을 붙여라.
+- scenes: 릴스에 쓸 장면 6개. 각 {desc(한국어 장면 설명), zh(그 장면을 찾을 중국어 검색어)}. 순서는 0초 시선끌기 → 문제 → 해결 → 장점 → 가격·마무리.
+- top: 화면 상단 고정 제목 2줄 배열, 각 12자 이내. 숫자나 궁금증을 넣고 결과는 숨겨라.
+- script: 7문장. 각 {line(TTS가 읽을 문장, 숫자는 한글로 풀어 쓰기), sub(화면 자막 2줄, 줄바꿈은 \\n, 줄당 12자 이내)}. 0초에 결론 대신 궁금증, 문제→해결→장점→가격→'아래 상품 링크' 유도. 전체 25초 안팎.
+- titles: 제목 후보 3개(20자 이내, 1개는 '~한 이유'로 끝내기).
+- caption: 공감 2줄 캡션(수수료 고지는 넣지 마라).
+- hashtags: 해시태그 정확히 5개, 각 #으로 시작.
+사실 규칙: 상품 정보에 없는 효과·수치·인증·순위를 지어내지 마라. 가격은 정보에 있을 때만 '~원대부터'로 써라. 과장('100%','무조건','완벽') 금지. 의학적 효능 주장 금지.`;
+ try{const d=await sample.json(prompt,{modelTier:"default"});if(!d||!d.keywords)throw new Error('형식 오류');
+  $('sampleNote').hidden=true;render(d,url);const h=load();h.unshift({url,input,d});try{localStorage.setItem('rf_hist',JSON.stringify(h.slice(0,12)))}catch(e){}hist();$('st').textContent='완성! 검색어를 눌러 영상을 찾아보세요.';$('kw').scrollIntoView({behavior:'smooth',block:'start'})}
+ catch(err){$('st').innerHTML='<span class="err">'+esc(err.code==='rate_limited'?'잠시 후 다시 눌러 주세요.':err.code==='not_granted'?'AI 사용 허락이 필요해요.':'만들지 못했어요: '+(err.message||err))+'</span>'}
+ finally{$('go').disabled=false}});
+}
+</script>
+</body>
+</html>

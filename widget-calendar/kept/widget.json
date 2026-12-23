@@ -1,0 +1,42 @@
+{
+ "skill": "e448275f.7d72eb1a",
+ "harness": "1.1",
+ "name": "콘텐츠 달력",
+ "prompt": "Google Sheets의 콘텐츠 캘린더 '달력' 탭을 위젯으로 보여 주고, 위젯에서 체크하면 시트에도 체크되게. 할 일 위젯처럼 체크한 건 지워 나가는 방식, 파스텔 보라색.",
+ "look": {
+  "level": 3,
+  "style": "Week strip",
+  "idea": "오늘 할 일과 남은 콘텐츠 일정",
+  "hero": "남은 할 일 수와 이번 주 날짜 칩",
+  "archetype": "color-coded list",
+  "palette": "pale lavender ground, deep violet ink, purple accent for today",
+  "type": "rounded, rows 13 over 13"
+ },
+ "hosts": [
+  "docs.google.com"
+ ],
+ "location": false,
+ "settings": [],
+ "connector": {
+  "name": "Google Sheets",
+  "tools": [
+   "get_values",
+   "update_values"
+  ],
+  "reads": [
+   "get_values"
+  ]
+ },
+ "updates": [
+  {
+   "kind": "poll",
+   "origin": "inferred",
+   "minutes": 30
+  },
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 1440
+  }
+ ]
+}

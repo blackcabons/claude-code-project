@@ -1,0 +1,8 @@
+{"level": 3, "use": "office", "core": "today's 3 work to-dos with a tick each, how many left, reset", "asked": "", "theme": false, "build": "groceries",
+"things": ["sticky note", "clipboard checklist", "desk planner page", "pushpin", "index card", "progress stamp"],
+"ideas": [
+{"name": "Pinned sticky note", "body": "warm yellow note field, dark ink rows, red pin dot at top", "holds": "header count of left, rows each task with box", "detail": "no paper texture", "own": false, "ground": "#FFE58A #1F1A0B #D94B3B #FFF3C4 / dark #2A2513", "type": "rounded", "rows": "empty box, task name, strike when done", "fit": 4, "calm": false},
+{"name": "Planner day page", "body": "white page, big day number left in coral, rows right", "holds": "day number and left count left, rows right", "detail": "no lines grid", "own": false, "ground": "#FFFFFF #1C1C1E #FF6B5A #F2F2F4 / dark #17181B", "type": "default", "rows": "circle tick, name", "fit": 4, "calm": false},
+{"name": "Progress bar header", "body": "deep teal ground, white ink, a segmented bar of tasks on top", "holds": "segments = tasks, filled = done, rows below", "detail": "no icons", "own": false, "ground": "#0F4C5C #FFFFFF #7FE0C8 #1B6475 / dark #0B3540", "type": "rounded", "rows": "ring tick, name", "fit": 5, "calm": false},
+{"name": "Calm card", "body": "white card, ink and gray text, one coral accent for ticks", "holds": "count header, rows with ticks", "detail": "no shape", "own": false, "ground": "#FFFFFF #1C1C1E #E5533D #8E8E93 / dark #1C1C1E", "type": "default", "rows": "empty ring, name, gray when done", "fit": 5, "calm": true}
+]}

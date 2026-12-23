@@ -1,0 +1,10 @@
+# 렌더링 결과물(다시 만들 수 있는 것)
+*.mp4
+*.wav
+out/
+node_modules/
+__pycache__/
+*.tgz
+.env*
+*.key
+*.pem
